@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ars Magna — Blog de Arte</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --azul-noche:#060d24;--azul-marino:#0a1535;--azul-medio:#102060;
+      --azul-acento:#1e4fa8;--azul-vivo:#3a7bd5;--azul-hielo:#9dc8f0;
+      --dorado:#d4a843;--dorado-suave:#e8c97a;--crema:#f2ead8;
+      --blanco:#ffffff;--gris:#7a8fad;--card-bg:#0d1a3a;
+      --card-border:rgba(58,123,213,0.18);
+      --fuente-titulo:'Cormorant Garamond',Georgia,serif;
+      --fuente-cuerpo:'DM Sans',sans-serif;--r:999px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--azul-noche);color:var(--crema);font-family:var(--fuente-cuerpo);line-height:1.7;}
+    img{display:block;width:100%;}
+    ::-webkit-scrollbar{width:6px;}
+    ::-webkit-scrollbar-track{background:var(--azul-noche);}
+    ::-webkit-scrollbar-thumb{background:var(--azul-acento);border-radius:3px;}
+    .chip{display:inline-flex;align-items:center;gap:5px;background:rgba(58,123,213,0.18);border:1px solid rgba(58,123,213,0.4);color:var(--azul-hielo);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:4px 14px;border-radius:var(--r);margin-bottom:14px;}
+    .chip--gold{background:rgba(212,168,67,0.15);border-color:rgba(212,168,67,0.4);color:var(--dorado);}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(6,13,36,0.85);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(58,123,213,0.12);}
+    .nav__logo{font-family:var(--fuente-titulo);font-size:1.65rem;font-weight:700;color:var(--dorado);text-decoration:none;letter-spacing:.06em;display:flex;align-items:center;gap:8px;}
+    .nav__logo span{color:var(--azul-hielo);}
+    .nav__links{display:flex;gap:0;list-style:none;}
+    .nav__links li a{display:block;padding:8px 14px;color:rgba(242,234,216,0.75);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;border-radius:8px;transition:color .2s,background .2s;}
+    .nav__links li a:hover,.nav__links li a.active{color:var(--dorado);background:rgba(212,168,67,0.08);}
+
+    /* HERO */
+    #inicio{min-height:100vh;padding-top:68px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(30,79,168,0.45) 0%,transparent 65%),radial-gradient(ellipse 50% 80% at 80% 70%,rgba(212,168,67,0.07) 0%,transparent 60%),linear-gradient(160deg,#060d24 0%,#091230 40%,#0d1c4e 65%,#060d24 100%);padding-bottom:80px;}
+    .stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+    .star{position:absolute;border-radius:50%;background:rgba(255,255,255,0.65);animation:twinkle 3s infinite alternate;}
+    @keyframes twinkle{from{opacity:.2;transform:scale(1);}to{opacity:1;transform:scale(1.4);}}
+    .hero__content{position:relative;z-index:2;max-width:820px;padding:0 24px;}
+    .hero__eyebrow{display:inline-block;background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.35);color:var(--dorado-suave);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 22px;border-radius:var(--r);margin-bottom:32px;}
+    .hero__title{font-family:var(--fuente-titulo);font-size:clamp(3rem,8vw,6.5rem);font-weight:700;line-height:1.05;color:var(--blanco);margin-bottom:8px;text-shadow:0 4px 30px rgba(6,13,36,0.6);}
+    .hero__title-sub{font-family:var(--fuente-titulo);font-size:clamp(1.4rem,3.5vw,2.8rem);font-weight:300;font-style:italic;color:var(--dorado);display:block;margin-bottom:32px;}
+    .hero__desc{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--azul-hielo);max-width:580px;margin:0 auto 50px;font-weight:300;}
+    .hero__ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:var(--r);font-family:var(--fuente-cuerpo);font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all .28s ease;}
+    .btn--primary{background:linear-gradient(135deg,var(--azul-acento),var(--azul-vivo));color:var(--blanco);box-shadow:0 6px 28px rgba(30,79,168,0.5);}
+    .btn--primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(30,79,168,0.65);}
+    .btn--ghost{background:transparent;color:var(--dorado);border:2px solid rgba(212,168,67,0.5);}
+    .btn--ghost:hover{background:rgba(212,168,67,0.1);border-color:var(--dorado);transform:translateY(-3px);}
+    .btn--sm{padding:9px 22px;font-size:.78rem;}
+    .hero__scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gris);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;z-index:2;text-decoration:none;animation:bounce 2s infinite;}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+    .hero__scroll::after{content:'';width:1px;height:50px;background:linear-gradient(to bottom,var(--azul-acento),transparent);}
+
+    /* MAIN LAYOUT */
+    .main-layout{display:grid;grid-template-columns:1fr 320px;gap:44px;max-width:1280px;margin:0 auto;padding:80px 5%;}
+
+    /* FEATURED */
+    .featured{background:linear-gradient(135deg,var(--azul-marino) 0%,#0e1e50 100%);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,0.5);margin-bottom:44px;position:relative;}
+    .featured__img-wrap{position:relative;height:340px;overflow:hidden;}
+    .featured__img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+    .featured:hover .featured__img-wrap img{transform:scale(1.04);}
+    .featured__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,13,36,0.92) 0%,rgba(6,13,36,0.3) 60%,transparent 100%);}
+    .featured__badge{position:absolute;top:22px;left:22px;z-index:2;background:var(--dorado);color:var(--azul-noche);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:var(--r);}
+    .featured__body{padding:36px;}
+    .featured__title{font-family:var(--fuente-titulo);font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;color:var(--blanco);line-height:1.2;margin-bottom:16px;}
+    .featured__excerpt{color:var(--azul-hielo);font-size:1rem;margin-bottom:28px;font-weight:300;}
+    .author-row{display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.07);}
+    .author-avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--azul-acento),var(--dorado));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--blanco);}
+    .author-name{font-weight:700;color:var(--blanco);font-size:.92rem;}
+    .author-meta-txt{color:var(--gris);font-size:.8rem;margin-top:2px;}
+    .author-meta-txt span{margin-right:12px;}
+    .stl{font-family:var(--fuente-titulo);font-size:1.6rem;color:var(--blanco);margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid rgba(58,123,213,0.2);position:relative;}
+    .stl::after{content:'';position:absolute;bottom:-1px;left:0;width:56px;height:3px;background:linear-gradient(90deg,var(--dorado),transparent);border-radius:2px;}
+    .articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+
+    /* CARD */
+    .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column;cursor:pointer;}
+    .card:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(0,0,0,0.5);border-color:rgba(212,168,67,0.3);}
+    .card__img-wrap{height:190px;overflow:hidden;position:relative;}
+    .card__img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .card:hover .card__img-wrap img{transform:scale(1.07);}
+    .card__img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,13,36,0.7) 0%,transparent 50%);}
+    .card__body{padding:20px;flex:1;display:flex;flex-direction:column;gap:8px;}
+    .card__title{font-family:var(--fuente-titulo);font-size:1.1rem;font-weight:700;color:var(--blanco);line-height:1.3;}
+    .card__excerpt{color:var(--gris);font-size:.86rem;flex:1;}
+    .card__footer{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid rgba(255,255,255,0.05);font-size:.78rem;color:var(--gris);}
+    .card__author{font-weight:700;color:var(--azul-hielo);}
+
+    /* GALERÍA */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    .gallery-grid .g-item:first-child{grid-column:span 2;grid-row:span 2;}
+    .g-item{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;border:1px solid var(--card-border);}
+    .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.8,.25,1);min-height:180px;}
+    .g-item:first-child img{min-height:420px;}
+    .g-item:hover img{transform:scale(1.07);}
+    .g-item__info{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,13,36,0.95) 0%,rgba(6,13,36,0.3) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;opacity:0;transition:opacity .35s;}
+    .g-item:hover .g-item__info{opacity:1;}
+    .g-item__title{font-family:var(--fuente-titulo);font-size:1.15rem;font-weight:700;color:var(--blanco);margin-bottom:4px;}
+    .g-item__author{color:var(--dorado);font-size:.82rem;font-weight:500;}
+
+    /* AUTHORS */
+    .authors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;}
+    .author-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;}
+    .author-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.45);border-color:rgba(212,168,67,0.3);}
+    .author-card__img{height:210px;overflow:hidden;}
+    .author-card__img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s;}
+    .author-card:hover .author-card__img img{transform:scale(1.05);}
+    .author-card__body{padding:24px;}
+    .author-card__name{font-family:var(--fuente-titulo);font-size:1.35rem;font-weight:700;color:var(--blanco);margin-bottom:4px;}
+    .author-card__role{color:var(--dorado);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
+    .author-card__bio{color:var(--gris);font-size:.88rem;line-height:1.6;margin-bottom:18px;}
+    .author-card__stats{display:flex;gap:18px;font-size:.8rem;color:var(--azul-hielo);}
+    .author-card__stat span{font-weight:700;color:var(--blanco);display:block;font-size:1.1rem;}
+
+    /* EXPO */
+    .expo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;}
+    .expo-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+    .expo-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.5);}
+    .expo-card__img{height:210px;overflow:hidden;position:relative;}
+    .expo-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .expo-card:hover .expo-card__img img{transform:scale(1.06);}
+    .expo-card__date{position:absolute;top:16px;right:16px;background:rgba(6,13,36,0.85);backdrop-filter:blur(8px);border:1px solid rgba(212,168,67,0.4);color:var(--dorado);font-size:.75rem;font-weight:700;letter-spacing:.1em;padding:5px 14px;border-radius:var(--r);}
+    .expo-card__body{padding:24px;}
+    .expo-card__museum{color:var(--azul-hielo);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+    .expo-card__title{font-family:var(--fuente-titulo);font-size:1.25rem;font-weight:700;color:var(--blanco);margin-bottom:10px;line-height:1.3;}
+    .expo-card__desc{color:var(--gris);font-size:.88rem;margin-bottom:20px;line-height:1.6;}
+
+    /* SIDEBAR */
+    .sidebar{display:flex;flex-direction:column;gap:28px;}
+    .widget{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:26px;}
+    .widget__title{font-family:var(--fuente-titulo);font-size:1.15rem;color:var(--dorado);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(212,168,67,0.15);}
+    .w-profile{text-align:center;}
+    .w-profile__av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--azul-acento),var(--dorado));display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin:0 auto 14px;box-shadow:0 0 0 5px rgba(212,168,67,0.18);}
+    .w-profile__name{font-family:var(--fuente-titulo);font-size:1.2rem;color:var(--blanco);margin-bottom:4px;}
+    .w-profile__role{color:var(--dorado);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
+    .w-profile__bio{color:var(--gris);font-size:.85rem;line-height:1.6;}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:9px;}
+    .tc-tag{background:rgba(30,79,168,0.2);border:1px solid rgba(58,123,213,0.28);color:var(--azul-hielo);padding:5px 15px;border-radius:var(--r);font-size:.8rem;cursor:pointer;text-decoration:none;transition:background .22s,color .22s;}
+    .tc-tag:hover{background:var(--azul-acento);color:var(--blanco);}
+    .tc-tag--l{font-size:.95rem;font-weight:700;}
+    .tc-tag--s{font-size:.72rem;opacity:.8;}
+
+    /* CONTACTO */
+    .contact-wrap{max-width:680px;margin:0 auto;}
+    .contact-form{display:flex;flex-direction:column;gap:18px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+    .form-group{display:flex;flex-direction:column;gap:7px;}
+    .form-group label{font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--azul-hielo);}
+    .form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,0.04);border:1px solid rgba(58,123,213,0.25);border-radius:10px;color:var(--crema);font-family:var(--fuente-cuerpo);font-size:.95rem;padding:12px 16px;transition:border-color .2s,box-shadow .2s;outline:none;}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--azul-vivo);box-shadow:0 0 0 3px rgba(58,123,213,0.15);}
+    .form-group textarea{min-height:140px;resize:vertical;}
+    .form-group select option{background:var(--azul-marino);}
+
+    /* FOOTER */
+    footer{background:#03070f;border-top:1px solid rgba(58,123,213,0.12);padding:52px 5% 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;}
+    .footer-logo{font-family:var(--fuente-titulo);font-size:2rem;color:var(--dorado);margin-bottom:10px;}
+    .footer-tagline{color:var(--gris);font-size:.9rem;line-height:1.6;}
+    .footer-heading{font-family:var(--fuente-titulo);font-size:1rem;color:var(--azul-hielo);margin-bottom:16px;letter-spacing:.06em;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+    .footer-links a{color:var(--gris);text-decoration:none;font-size:.88rem;transition:color .2s;}
+    .footer-links a:hover{color:var(--dorado);}
+    .footer-bottom{grid-column:1/-1;padding-top:28px;margin-top:10px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(122,143,173,0.5);flex-wrap:wrap;gap:8px;}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;z-index:999;background:rgba(3,7,15,0.96);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:24px;}
+    .lightbox.open{display:flex;}
+    .lightbox__inner{max-width:900px;width:100%;position:relative;text-align:center;}
+    .lightbox__img{max-height:75vh;object-fit:contain;border-radius:10px;width:auto;margin:0 auto;}
+    .lightbox__caption{margin-top:18px;font-family:var(--fuente-titulo);font-size:1.4rem;color:var(--dorado);}
+    .lightbox__sub{color:var(--gris);font-size:.88rem;margin-top:4px;}
+    .lightbox__close{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;background:var(--azul-acento);color:var(--blanco);border:none;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+    .lightbox__close:hover{background:var(--dorado);color:var(--azul-noche);}
+
+    /* SECTION WRAPPER */
+    .sec{padding:90px 5%;}
+    .sec__inner{max-width:1280px;margin:0 auto;}
+    .sec-head{text-align:center;margin-bottom:56px;}
+    .sec-head h2{font-family:var(--fuente-titulo);font-size:clamp(2rem,4vw,3.2rem);color:var(--blanco);}
+    .sec-head h2 em{font-style:italic;color:var(--dorado);}
+    .sec-head p{color:var(--gris);margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto;}
+    .divider{width:80px;height:3px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--dorado),transparent);border-radius:2px;}
+
+    @media(max-width:960px){
+      .main-layout{grid-template-columns:1fr;}
+      .gallery-grid{grid-template-columns:1fr 1fr;}
+      .gallery-grid .g-item:first-child{grid-column:span 2;}
+      footer{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:680px){
+      .nav__links li a{padding:6px 9px;font-size:.72rem;}
+      .gallery-grid{grid-template-columns:1fr;}
+      .gallery-grid .g-item:first-child{grid-column:span 1;}
+      .form-row{grid-template-columns:1fr;}
+      footer{grid-template-columns:1fr;}
+      .footer-bottom{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <a href="#inicio" class="nav__logo">🎨 Ars <span>Magna</span></a>
+  <ul class="nav__links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#pinturas">Pinturas</a></li>
+    <li><a href="#autores">Autores</a></li>
+    <li><a href="#exposiciones">Exposiciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="stars" id="stars-container"></div>
+  <div class="hero__content">
+    <span class="hero__eyebrow">✦ El Arte que Trasciende el Tiempo ✦</span>
+    <h1 class="hero__title">
+      Ars Magna
+      <em class="hero__title-sub">— Explorando la Belleza Universal —</em>
+    </h1>
+    <p class="hero__desc">
+      Un espacio dedicado a los grandes maestros, las obras inmortales y las corrientes
+      que han dado forma al alma de la humanidad a través de los siglos.
+    </p>
+    <div class="hero__ctas">
+      <a href="#pinturas" class="btn btn--primary">🖼 Ver Pinturas</a>
+      <a href="#exposiciones" class="btn btn--ghost">📍 Exposiciones</a>
+    </div>
+  </div>
+  <a href="#main-content" class="hero__scroll">Descubrir</a>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout" id="main-content">
+  <main>
+    <!-- ARTÍCULO DESTACADO -->
+    <article class="featured">
+      <div class="featured__img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" alt="La Mona Lisa" loading="lazy"/>
+        <div class="featured__overlay"></div>
+        <span class="featured__badge">✦ Artículo Destacado</span>
+      </div>
+      <div class="featured__body">
+        <span class="chip chip--gold">Renacimiento</span>
+        <h2 class="featured__title">El Genio Polimático de Leonardo da Vinci: Entre la Ciencia y el Pincel</h2>
+        <p class="featured__excerpt">A más de cinco siglos de su nacimiento, la figura de Leonardo sigue fascinando al mundo. Sus cuadernos revelan una mente que no reconocía fronteras entre arte, anatomía, ingeniería y filosofía. ¿Qué podemos aprender de su método creativo hoy?</p>
+        <a href="#pinturas" class="btn btn--primary btn--sm">Leer artículo →</a>
+        <div class="author-row">
+          <div class="author-avatar">MV</div>
+          <div>
+            <div class="author-name">Mariana Velázquez</div>
+            <div class="author-meta-txt"><span>📅 18 de marzo, 2025</span><span>⏱ 8 min</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTÍCULOS RECIENTES -->
+    <section>
+      <h3 class="stl">Artículos Recientes</h3>
+      <div class="articles-grid">
+        <article class="card">
+          <div class="card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/800px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg" alt="Ninfeas de Monet" loading="lazy"/>
+            <div class="card__img-overlay"></div>
+          </div>
+          <div class="card__body">
+            <span class="chip">Impresionismo</span>
+            <h4 class="card__title">Monet y la Luz: El Jardín de Giverny como Laboratorio</h4>
+            <p class="card__excerpt">Monet transformó su jardín en un estudio vivo, capturando el instante fugaz de la luz sobre el agua en sus célebres Ninfeas.</p>
+          </div>
+          <div class="card__footer"><span class="card__author">Luis Ramírez</span><span>12 mar 2025</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Noche Estrellada" loading="lazy"/>
+            <div class="card__img-overlay"></div>
+          </div>
+          <div class="card__body">
+            <span class="chip">Post-Impresionismo</span>
+            <h4 class="card__title">Van Gogh: El Cielo Nocturno como Expresión del Alma</h4>
+            <p class="card__excerpt">Las pinceladas en espiral de Van Gogh no representaban la realidad: la transformaban en emoción pura, torbellinos de luz y angustia interior.</p>
+          </div>
+          <div class="card__footer"><span class="card__author">Ana Ortega</span><span>5 mar 2025</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/800px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg" alt="Botticelli Venus" loading="lazy"/>
+            <div class="card__img-overlay"></div>
+          </div>
+          <div class="card__body">
+            <span class="chip">Renacimiento</span>
+            <h4 class="card__title">Botticelli y el Ideal de Belleza Florentino</h4>
+            <p class="card__excerpt">La Venus de Botticelli nació del ideal neoplatónico de Florencia: la belleza como reflejo terrenal de lo divino y lo eterno.</p>
+          </div>
+          <div class="card__footer"><span class="card__author">Carlos Mendoza</span><span>28 feb 2025</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="widget">
+      <h4 class="widget__title">✦ Perfil de la Editora</h4>
+      <div class="w-profile">
+        <div class="w-profile__av">🎭</div>
+        <div class="w-profile__name">Sofía Castellanos</div>
+        <div class="w-profile__role">Editora & Crítica de Arte</div>
+        <p class="w-profile__bio">Doctora en Historia del Arte por la UNAM. Apasionada del Renacimiento italiano y el muralismo mexicano. 15 años escribiendo sobre arte, cultura y sociedad.</p>
+      </div>
+    </div>
+    <div class="widget">
+      <h4 class="widget__title">☁ Categorías</h4>
+      <div class="tag-cloud">
+        <a href="#pinturas" class="tc-tag tc-tag--l">Renacimiento</a>
+        <a href="#pinturas" class="tc-tag tc-tag--l">Impresionismo</a>
+        <a href="#pinturas" class="tc-tag">Barroco</a>
+        <a href="#pinturas" class="tc-tag">Arte Moderno</a>
+        <a href="#pinturas" class="tc-tag">Escultura</a>
+        <a href="#pinturas" class="tc-tag tc-tag--s">Abstracto</a>
+        <a href="#pinturas" class="tc-tag tc-tag--s">Muralismo</a>
+        <a href="#pinturas" class="tc-tag tc-tag--s">Surrealismo</a>
+        <a href="#pinturas" class="tc-tag">Fotografía</a>
+        <a href="#pinturas" class="tc-tag tc-tag--s">Arte Prehispánico</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- PINTURAS / GALERÍA -->
+<section id="pinturas" class="sec">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <span class="chip chip--gold" style="margin-bottom:16px;">🖼 Galería</span>
+      <h2>Grandes Obras de la <em>Historia del Arte</em></h2>
+      <div class="divider"></div>
+      <p>Pasa el cursor sobre cada obra para descubrir su historia. Haz clic para verla en detalle.</p>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="g-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg','La Mona Lisa','Leonardo da Vinci · c. 1503–1519 · Museo del Louvre, París')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" alt="La Mona Lisa" loading="lazy"/>
+        <div class="g-item__info"><div class="g-item__title">La Mona Lisa</div><div class="g-item__author">Leonardo da Vinci · 1503–1519</div></div>
+      </div>
+
+      <div class="g-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1024px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg','La Noche Estrellada','Vincent van Gogh · 1889 · MoMA, Nueva York')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1024px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="La Noche Estrellada" loading="lazy"/>
+        <div class="g-item__info"><div class="g-item__title">La Noche Estrellada</div><div class="g-item__author">Vincent van Gogh · 1889</div></div>
+      </div>
+
+      <div class="g-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Goya%2C_Francisco_de_-_Saturn_Devouring_His_Son.jpg/800px-Goya%2C_Francisco_de_-_Saturn_Devouring_His_Son.jpg','Saturno devorando a su hijo','Francisco de Goya · 1819–1823 · Museo del Prado, Madrid')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Goya%2C_Francisco_de_-_Saturn_Devouring_His_Son.jpg/800px-Goya%2C_Francisco_de_-_Saturn_Devouring_His_Son.jpg" alt="Saturno de Goya" loading="lazy"/>
+        <div class="g-item__info"><div class="g-item__title">Saturno devorando a su hijo</div><div class="g-item__author">Francisco de Goya · 1819–1823</div></div>
+      </div>
+
+      <div class="g-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/800px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg','Ninfeas','Claude Monet · 1906 · Art Institute of Chicago')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/800px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg" alt="Ninfeas de Monet" loading="lazy"/>
+        <div class="g-item__info"><div class="g-item__title">Ninfeas</div><div class="g-item__author">Claude Monet · 1906</div></div>
+      </div>
+
+      <div class="g-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1200px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg','El Nacimiento de Venus','Sandro Botticelli · c. 1484–1486 · Galleria degli Uffizi, Florencia')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1200px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg" alt="El Nacimiento de Venus" loading="lazy"/>
+        <div class="g-item__info"><div class="g-item__title">El Nacimiento de Venus</div><div class="g-item__author">Sandro Botticelli · c. 1484–1486</div></div>
+      </div>
+
+      <div class="g-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/1200px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg','La Creación de Adán','Miguel Ángel · 1508–1512 · Capilla Sixtina, Vaticano')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/1200px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg" alt="La Creación de Adán" loading="lazy"/>
+        <div class="g-item__info"><div class="g-item__title">La Creación de Adán</div><div class="g-item__author">Miguel Ángel · 1508–1512</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AUTORES -->
+<section id="autores" class="sec" style="background:linear-gradient(180deg,var(--azul-noche),#0b1640 50%,var(--azul-noche));">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <span class="chip chip--gold" style="margin-bottom:16px;">✍ Maestros</span>
+      <h2>Los <em>Maestros</em> del Arte</h2>
+      <div class="divider"></div>
+      <p>Conoce a los genios que cambiaron para siempre la forma en que el mundo ve la belleza.</p>
+    </div>
+    <div class="authors-grid">
+
+      <div class="author-card">
+        <div class="author-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Leonardo_self.jpg/400px-Leonardo_self.jpg" alt="Leonardo da Vinci" loading="lazy"/>
+        </div>
+        <div class="author-card__body">
+          <div class="author-card__name">Leonardo da Vinci</div>
+          <div class="author-card__role">Renacimiento Italiano</div>
+          <p class="author-card__bio">Pintor, escultor, arquitecto, músico, matemático e ingeniero. Da Vinci encarna el ideal del "hombre universal" del Renacimiento con una profundidad sin igual.</p>
+          <div class="author-card__stats">
+            <div><span>20+</span>Obras</div>
+            <div><span>1452</span>Nació</div>
+            <div><span>67</span>Años</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <div class="author-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Portrait_of_Vincent_van_Gogh.jpg/400px-Portrait_of_Vincent_van_Gogh.jpg" alt="Vincent van Gogh" loading="lazy"/>
+        </div>
+        <div class="author-card__body">
+          <div class="author-card__name">Vincent van Gogh</div>
+          <div class="author-card__role">Post-Impresionismo</div>
+          <p class="author-card__bio">Vendió solo un cuadro en vida. Hoy es uno de los pintores más influyentes de la historia, con obras que superan los 100 millones de dólares en subasta.</p>
+          <div class="author-card__stats">
+            <div><span>900+</span>Obras</div>
+            <div><span>1853</span>Nació</div>
+            <div><span>37</span>Años</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <div class="author-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg/400px-Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg" alt="Frida Kahlo" loading="lazy"/>
+        </div>
+        <div class="author-card__body">
+          <div class="author-card__name">Frida Kahlo</div>
+          <div class="author-card__role">Arte Moderno · México</div>
+          <p class="author-card__bio">Sus autorretratos la convirtieron en ícono del feminismo y la identidad cultural mexicana. Su obra fusiona dolor, simbolismo y una fuerza vital incomparable.</p>
+          <div class="author-card__stats">
+            <div><span>143</span>Obras</div>
+            <div><span>1907</span>Nació</div>
+            <div><span>47</span>Años</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <div class="author-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sandro_Botticelli_082.jpg/400px-Sandro_Botticelli_082.jpg" alt="Sandro Botticelli" loading="lazy"/>
+        </div>
+        <div class="author-card__body">
+          <div class="author-card__name">Sandro Botticelli</div>
+          <div class="author-card__role">Renacimiento · Florencia</div>
+          <p class="author-card__bio">Sus alegorías mitológicas y el uso elegante de la línea lo convierten en el máximo exponente de la belleza ideal del Quattrocento florentino.</p>
+          <div class="author-card__stats">
+            <div><span>70+</span>Obras</div>
+            <div><span>1445</span>Nació</div>
+            <div><span>65</span>Años</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPOSICIONES -->
+<section id="exposiciones" class="sec">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <span class="chip chip--gold" style="margin-bottom:16px;">📍 Agenda</span>
+      <h2>Exposiciones <em>Actuales</em></h2>
+      <div class="divider"></div>
+      <p>No te pierdas las exhibiciones más importantes del año en los grandes museos del mundo.</p>
+    </div>
+    <div class="expo-grid">
+
+      <div class="expo-card">
+        <div class="expo-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Van Gogh" loading="lazy"/>
+          <span class="expo-card__date">Abr – Jul 2025</span>
+        </div>
+        <div class="expo-card__body">
+          <div class="expo-card__museum">🗽 MoMA, Nueva York</div>
+          <h3 class="expo-card__title">Van Gogh: Luz, Materia y Espíritu</h3>
+          <p class="expo-card__desc">Una retrospectiva que reúne 80 obras del maestro holandés, explorando su técnica y evolución espiritual a través del color y la pincelada.</p>
+          <a href="#contacto" class="btn btn--ghost btn--sm">Reservar entrada →</a>
+        </div>
+      </div>
+
+      <div class="expo-card">
+        <div class="expo-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/800px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg" alt="Botticelli" loading="lazy"/>
+          <span class="expo-card__date">Mar – Jun 2025</span>
+        </div>
+        <div class="expo-card__body">
+          <div class="expo-card__museum">🇮🇹 Uffizi, Florencia</div>
+          <h3 class="expo-card__title">Botticelli: El Ideal de la Belleza</h3>
+          <p class="expo-card__desc">Los Uffizi reúnen por primera vez piezas de colecciones privadas para mostrar la obra completa del genio florentino del Quattrocento.</p>
+          <a href="#contacto" class="btn btn--ghost btn--sm">Reservar entrada →</a>
+        </div>
+      </div>
+
+      <div class="expo-card">
+        <div class="expo-card__img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/800px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg" alt="Monet" loading="lazy"/>
+          <span class="expo-card__date">May – Sep 2025</span>
+        </div>
+        <div class="expo-card__body">
+          <div class="expo-card__museum">🇫🇷 Musée de l'Orangerie, París</div>
+          <h3 class="expo-card__title">Monet Inmersivo: El Jardín de la Eternidad</h3>
+          <p class="expo-card__desc">Una experiencia audiovisual que transporta al visitante al universo líquido y luminoso de las Grandes Decoraciones del artista.</p>
+          <a href="#contacto" class="btn btn--ghost btn--sm">Reservar entrada →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="sec" style="background:linear-gradient(135deg,var(--azul-noche) 0%,#0b1640 100%);">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <span class="chip chip--gold" style="margin-bottom:16px;">✉ Escríbenos</span>
+      <h2>¿Tienes una <em>Pregunta</em>?</h2>
+      <div class="divider"></div>
+      <p>Escríbenos sobre arte, colaboraciones o reservas para exposiciones.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre completo"/>
+          </div>
+          <div class="form-group">
+            <label>Correo</label>
+            <input type="email" placeholder="tucorreo@ejemplo.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tema</label>
+          <select>
+            <option value="">— Selecciona un tema —</option>
+            <option>Consulta sobre pinturas</option>
+            <option>Información de autores</option>
+            <option>Reserva de exposición</option>
+            <option>Colaboración editorial</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Escribe tu mensaje aquí…"></textarea>
+        </div>
+        <div style="text-align:center;margin-top:8px;">
+          <button class="btn btn--primary" onclick="alert('¡Mensaje enviado! Gracias por contactarnos 🎨')">Enviar Mensaje ✦</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Ars Magna</div>
+    <p class="footer-tagline">El arte de todos los tiempos,<br>al alcance de todos los ojos.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Explorar</div>
+    <ul class="footer-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#pinturas">Pinturas</a></li>
+      <li><a href="#autores">Autores</a></li>
+      <li><a href="#exposiciones">Exposiciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Categorías</div>
+    <ul class="footer-links">
+      <li><a href="#pinturas">Renacimiento</a></li>
+      <li><a href="#pinturas">Impresionismo</a></li>
+      <li><a href="#pinturas">Barroco</a></li>
+      <li><a href="#pinturas">Arte Moderno</a></li>
+      <li><a href="#pinturas">Muralismo</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <strong style="color:var(--dorado)">Ars Magna</strong> — Blog de Arte y Cultura. Todos los derechos reservados.</span>
+    <span>Imágenes vía Wikimedia Commons (Dominio Público) · Diseñado con ❤ y pasión por el arte</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox__inner">
+    <button class="lightbox__close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+    <img class="lightbox__img" id="lb-img" src="" alt=""/>
+    <div class="lightbox__caption" id="lb-title"></div>
+    <div class="lightbox__sub" id="lb-sub"></div>
+  </div>
+</div>
+
+<script>
+  // Estrellas animadas
+  const c = document.getElementById('stars-container');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*2.5+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s;`;
+    c.appendChild(s);
+  }
+
+  // Lightbox
+  function openLightbox(src,title,sub){
+    document.getElementById('lb-img').src=src;
+    document.getElementById('lb-title').textContent=title;
+    document.getElementById('lb-sub').textContent=sub;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(e){
+    if(e.target===document.getElementById('lightbox'))
+      document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') document.getElementById('lightbox').classList.remove('open');
+  });
+
+  // Resaltar nav link activo al hacer scroll
+  const navAs = document.querySelectorAll('.nav__links a');
+  const secs  = document.querySelectorAll('section[id]');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        navAs.forEach(a=>a.classList.remove('active'));
+        const match = document.querySelector(`.nav__links a[href="#${en.target.id}"]`);
+        if(match) match.classList.add('active');
+      }
+    });
+  },{threshold:0.35});
+  secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
